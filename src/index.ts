@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import health from "./routes/health";
 
 const app = new Hono();
 
@@ -10,12 +11,6 @@ app.get("/", (c) => {
   });
 });
 
-app.get("/health", (c) => {
-  return c.json({
-    success: true,
-    message: "API is healthy",
-    timestamp: new Date().toISOString(),
-  });
-});
+app.route("/health", health);
 
 export default app;
